@@ -8,7 +8,7 @@ declare -A log_levels=( ["DEBUG"]=0 ["INFO"]=1 ["WARNING"]=2 ["ERROR"]=3 )
 
 # Set SWITCH_SESSION_LOG_LEVEL=DEBUG to log each step while debugging
 LOG_LEVEL="${SWITCH_SESSION_LOG_LEVEL:-INFO}"
-LOG_FILE="/tmp/tmux_switch_session.log"
+LOG_FILE="/tmp/tmux-switch-session.log"
 
 log_message() {
     local level=$1

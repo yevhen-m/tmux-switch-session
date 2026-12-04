@@ -6,9 +6,9 @@ tmux='/usr/bin/env tmux'
 
 declare -A log_levels=( ["DEBUG"]=0 ["INFO"]=1 ["WARNING"]=2 ["ERROR"]=3 )
 
-# Don't forget to change this to DEBUG before changing anything here ;)
-LOG_LEVEL="INFO"
-LOG_FILE="/tmp/tmux_switch_session.log"
+# Set SWITCH_SESSION_LOG_LEVEL=DEBUG to log each step while debugging
+LOG_LEVEL="${SWITCH_SESSION_LOG_LEVEL:-INFO}"
+LOG_FILE="/tmp/tmux-switch-session.log"
 
 log_message() {
     local level=$1
@@ -35,7 +35,7 @@ fuzzy_switch() {
         # Don't show the current session on the list
         rg -v `tmux display-message -p '#{session_name}'` | \
         fzf --height=100% --print-query --border none --margin 1% --no-info \
-        --header '📺 Session:' --color=header:italic \
+        --color=header:italic \
         --preview 'tmux capture-pane -e -p -t {}' --preview-window right:75%:nowrap \
         --prompt="$prompt" --query "$1" || true)
 
